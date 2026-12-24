@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+artifacts/
+.pbi-converter/
+*.pbix
+*.abf
+*.user
+*.suo
+
+# Never commit personal report projects, test logs, or local evidence.
+*.pbip
+*.Report/
+*.SemanticModel/
+**/history.json
+*.log
+local-test-evidence/

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>PowerBIProjectConverter</AssemblyName>
+    <RootNamespace>Converter.Gui</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>Power BI Project Converter</AssemblyTitle>
+    <Product>Power BI Project Converter</Product>
+    <Description>Local Windows utility for native PBIX to PBIP and PBIP to PBIX conversion.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Converter.Windows/Converter.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+</Project>

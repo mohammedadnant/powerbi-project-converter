@@ -1,0 +1,38 @@
+name: Windows preview build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build GUI and CLI
+        run: |
+          dotnet build src/Converter.Gui -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build src/Converter.Cli -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run automated regression tests
+        run: dotnet run --project tests/Converter.Tests -c Release
+      - name: Publish Windows preview
+        run: |
+          dotnet publish src/Converter.Gui -c Release -r win-x64 --self-contained true -o artifacts/gui
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish src/Converter.Cli -c Release -r win-x64 --self-contained true -o artifacts/cli
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./artifacts/cli/pbix-converter.exe capabilities
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PowerBIProjectConverter-v0.9.0-preview-win-x64-ci
+          path: artifacts/
+          if-no-files-found: error

@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF></PropertyGroup><ItemGroup><ProjectReference Include="../Converter.Core/Converter.Core.csproj"/><InternalsVisibleTo Include="Converter.Tests" /></ItemGroup></Project>
