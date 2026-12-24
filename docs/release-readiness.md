@@ -1,6 +1,6 @@
-# Release readiness — v0.9.0-preview
+# Release readiness — v1.0.0
 
-Date: 2026-12-24. **GO for a limited, unsigned community preview with stated limitations; NO-GO for stable/production release.** Limited native testing and documented limitations support community preview distribution.
+Date: 2026-12-24. **Owner-approved first stable community release with a limited tested scope.** The wider acceptance matrix is not complete and no production-wide certification is implied.
 
 | Review item | Outcome |
 |---|---|
@@ -12,8 +12,8 @@ Date: 2026-12-24. **GO for a limited, unsigned community preview with stated lim
 | R06 Path and collision handling | Implemented; unsupported placeholders rejected |
 | R07 Publication journal/recovery | Implemented; synthetic recovery tests |
 
-236 automated checks passed in Windows CI; no build warnings/errors. Native forward, reverse and round-trip conversions are documented in the [public validation summary](test-results/v0.9.0-preview.md). Maintainer-reported sample reopening and small supported batch tests succeeded; comprehensive performance and semantic equivalence are not established. A prior incomplete legacy dialog remains a known compatibility limitation.
+The previously reviewed implementation passed 236 automated checks and both Windows builds. Native forward, reverse, round-trip, sample reopening and small supported batch evidence is documented in the [v1.0.0 validation summary](test-results/v1.0.0.md). The conversion engine is unchanged; version metadata, GUI version label, CLI validation wording and packaging/docs are updated. A previous incomplete legacy dialog remains a known compatibility limitation.
 
-Distribute a portable self-contained Windows x64 ZIP, license/runtime notices, quick-start, and SHA-256 checksum. Unsigned preview; no installer or production guarantee. Verify exact published assets and CI before distribution. Do not commit report files, caches, manifests or private test evidence.
+Release scope: conventional local projects in the tested Windows 11 English Microsoft Store Desktop environment. Require a successful new Windows CI build and release package with executable version verification and SHA-256 checksum. CI does not exercise live Desktop. Unsigned portable release; no installer, security SLA or semantic/data equivalence guarantee. Verify outputs before use.
 
-Stable release requires wider native format/install matrix, native failure and dialog testing, the 100-file benchmark, comprehensive output comparison and owner approval.
+The maintainer approved narrowing the original full acceptance gate on December 24, 2026. Wider native formats/install types, failure/dialog testing, 100-file benchmark and comprehensive output comparison remain future expansion goals. Do not claim them as passed.

@@ -1,6 +1,17 @@
 # Changelog
 
-All notable changes to Power BI Project Converter are documented here. Versions use `MAJOR.MINOR.PATCH[-preview]`; preview builds are unsigned test releases and are not production-ready.
+All notable changes to Power BI Project Converter are documented here. Versions use `MAJOR.MINOR.PATCH[-preview]`. Packages are unsigned; see each release's compatibility limitations.
+
+## [1.0.0] - 2026-12-24
+
+First stable community release, with an explicitly limited supported scope approved by the maintainer. Conversion engine and safety behavior are unchanged from the tested preview.
+
+- Version metadata, GUI version badge and CLI validation description updated.
+- Public README, quick start, security policy, release notes and compatibility documentation aligned to v1.0.0.
+- Windows CI rebuilds and runs the 236-check synthetic regression suite; packaging verifies executable version and generates a SHA-256 checksum.
+- Stable GitHub release replaces the preview as the recommended download; the earlier release remains historical.
+- Native compatibility evidence carries forward from the unchanged conversion engine. The full Desktop matrix, legacy-dialog compatibility issue and 100-file benchmark remain open. See [v1.0.0 validation](docs/test-results/v1.0.0.md).
+- Unsigned Windows x64 portable package; no guarantee of semantic/data equivalence or broad compatibility.
 
 ## [0.9.0-preview] - 2026-12-24
 

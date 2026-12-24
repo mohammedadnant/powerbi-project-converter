@@ -6,7 +6,7 @@ using Microsoft.Win32;
 
 namespace Converter.Windows;
 
-// Conservative English UIA preview. Never uses global input or kills a process.
+// Conservative English UIA adapter. Never uses global input or kills a process.
 public sealed class NativeDesktop : INativeDesktop, IDisposable
 {
     private Mutex? gate;

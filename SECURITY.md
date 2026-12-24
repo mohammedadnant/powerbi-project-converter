@@ -4,10 +4,11 @@
 
 | Version | Status | Notes |
 |---|---|---|
-| `0.9.0-preview` | Preview, best-effort | Unsigned preview release; no security SLA or stable support commitment. |
-| Older/unreleased commits | Not supported | Use the latest published preview release. |
+| `1.0.0` | Current community release, best-effort | Unsigned; no security SLA or enterprise support commitment. |
+| `0.9.0-preview` | Historical, superseded | Upgrade to the current release. |
+| Older/unreleased commits | Not supported | Use the latest published release. |
 
-Power BI Project Converter is a local, offline Windows utility. It does not operate a server, telemetry endpoint, cloud service or update channel. Security fixes and disclosures before a stable release are handled through the repository's private vulnerability reporting / maintainer contact on GitHub.
+Power BI Project Converter is a local, offline Windows utility. It does not operate a server, telemetry endpoint, cloud service or update channel. Security fixes and disclosures are handled through the repository's private vulnerability reporting / maintainer contact on GitHub.
 
 ## Reporting a vulnerability
 
@@ -16,7 +17,7 @@ Power BI Project Converter is a local, offline Windows utility. It does not oper
 - Do not attach real PBIX/PBIP files, caches, manifests, `history.json`, screenshots with proprietary data, or logs containing sensitive paths/names. Use sanitized synthetic fixtures.
 - Never test against systems, accounts or reports you are not authorized to use. Do not attempt to bypass Power BI Desktop prompts, credentials, protection, or Windows security controls.
 
-## Security model and safeguards (preview)
+## Security model and safeguards
 
 - **Local only:** no network calls, telemetry, cloud/AI integration, update checker or auto-upload. Reports, staging copies, outputs and manifests remain local.
 - **Native Save As only:** no PBIX binary/ZIP parsing, no global keyboard/mouse simulation, no process force-kill, no protection/credential bypass. Power BI Desktop is driven through UI Automation and a scoped MSAA fallback only inside the positively owned dialog.
@@ -32,10 +33,10 @@ Power BI Project Converter is a local, offline Windows utility. It does not oper
 
 ## Known limitations and residual risk
 
-- Live native validation is limited; a legacy dialog with incomplete MSAA information blocks safely (`LEGACY_ACCESSIBILITY_INCOMPLETE`) rather than risking an unsafe action. One real fixture hit this on the preview build - see [docs/test-results/v0.9.0-preview.md](docs/test-results/v0.9.0-preview.md).
+- Live native validation is limited; a legacy dialog with incomplete MSAA information blocks safely (`LEGACY_ACCESSIBILITY_INCOMPLETE`) rather than risking an unsafe action. One real fixture hit this during native testing - see [docs/test-results/v1.0.0.md](docs/test-results/v1.0.0.md).
 - Opening a report can cause Power BI Desktop to refresh live data sources. Use authorized synthetic copies and review data-source behavior.
 - UIA calls can block inside Windows/Power BI; timeouts are not hard deadlines and cancellation is cooperative until the blocked dialog is resolved manually.
 - Structural PBIP validation is not full TOM/schema validation and proves neither semantic nor data equivalence.
 - Local administrators/owners can access files on the machine and `%LOCALAPPDATA%`; staging ACL isolation is against other standard users, not a defense against the logged-in user, malware or administrative compromise. Use disk encryption/appropriate host security.
 - OneDrive/SharePoint/network folders and cloud placeholders are not fully supported; avoid syncing sensitive staging/output/manifests unintentionally.
-- Preview release is not production-ready; consult the published compatibility limitations before use.
+- The stable release has limited validated compatibility; consult the published limitations and verify converted outputs before use.

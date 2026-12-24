@@ -19,7 +19,7 @@ internal static class Program
                 directions = new[] { "PbixToPbip", "PbipToPbix" },
                 platform = "Windows",
                 desktopRequired = true,
-                validation = "preview; structural PBIP validation; limited live Desktop validation"
+                validation = "structural PBIP validation; limited live Desktop compatibility"
             });
             return 0;
         }

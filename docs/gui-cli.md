@@ -1,6 +1,6 @@
-# GUI and CLI guide (v0.9.0-preview)
+# GUI and CLI guide (v1.0.0)
 
-How the two Windows executables are built, packaged and used. Status: **unsigned preview** (`0.9.0-preview`) - not production ready, no installer, no signed package, no stable release. See [validation](validation.md), [test results](test-results/v0.9.0-preview.md) and [release readiness](release-readiness.md) for what has and has not been verified against real Power BI Desktop.
+How the two Windows executables are built, packaged and used. Status: **v1.0.0 — first stable community release, limited validated scope.** Unsigned portable package; no installer or code signing. See [validation](validation.md), [test results](test-results/v1.0.0.md) and [release readiness](release-readiness.md) for what has and has not been verified against real Power BI Desktop.
 
 Both executables wrap the same engine (`Converter.Core.Engine`) and the same Windows automation adapter (`Converter.Windows.NativeDesktop`), so conversion behaviour, safety checks, validation, manifest handling and exit codes are identical. They differ only in how they are driven: a WPF window or a JSON-lines console contract.
 
@@ -16,7 +16,7 @@ Shared libraries:
 - `src/Converter.Core` - engine, discovery, path safety, private staging, disk-space preflight, validation, publication, manifest journal and disk-aware coordination (`net10.0`, no Windows dependency).
 - `src/Converter.Windows` - Windows UI Automation adapter with scoped MSAA fallback for legacy IE-hosted Desktop dialogs; drives the installed Power BI Desktop only through its native Save As dialog (`net10.0-windows`, WPF referenced for UIA).
 
-Version metadata lives in `Directory.Build.props`: package/display version `0.9.0-preview`, assembly/file version `0.9.0.0`.
+Version metadata lives in `Directory.Build.props`: package/display version `1.0.0`, assembly/file version `1.0.0.0`.
 
 Publishes are **self-contained `win-x64` folder deployments** (the .NET runtime is copied next to the exe; not a single-file bundle). No third-party runtime packages are required. Power BI Desktop is not redistributed - the installed Desktop is used.
 
@@ -41,7 +41,7 @@ dotnet publish src/Converter.Cli -c Release -r win-x64 --self-contained true -o 
 
 Notes:
 
-- The automated suite (`236` checks in `v0.9.0-preview`) uses synthetic fixtures, a fake Desktop adapter and pure MSAA tree/state tests. A green run proves compilation and core logic only; it does **not** prove live Desktop conversion.
+- The automated suite (`236` checks in `v1.0.0`) uses synthetic fixtures, a fake Desktop adapter and pure MSAA tree/state tests. A green run proves compilation and core logic only; it does **not** prove live Desktop conversion.
 - The publish output is what you ship/run: `artifacts\gui\PowerBIProjectConverter.exe` and `artifacts\cli\pbix-converter.exe`. `artifacts/` is gitignored.
 - Smoke-check the CLI after publishing:
 
@@ -52,7 +52,7 @@ Notes:
 Expected (single JSON line, exit code `0`):
 
 ```json
-{"contractVersion":1,"directions":["PbixToPbip","PbipToPbix"],"platform":"Windows","desktopRequired":true,"validation":"preview; structural PBIP validation; limited live Desktop validation"}
+{"contractVersion":1,"directions":["PbixToPbip","PbipToPbix"],"platform":"Windows","desktopRequired":true,"validation":"structural PBIP validation; limited live Desktop compatibility"}
 ```
 
 ### CI pipeline
@@ -63,13 +63,13 @@ Expected (single JSON line, exit code `0`):
 2. Run `dotnet run --project tests/Converter.Tests -c Release` (automated regression suite; no Power BI Desktop installed in CI).
 3. Publish both projects self-contained for `win-x64` into `artifacts/gui` and `artifacts/cli`.
 4. Run `./artifacts/cli/pbix-converter.exe capabilities` as a smoke check.
-5. Upload the `artifacts/` folder as workflow artifact `PowerBIProjectConverter-v0.9.0-preview-win-x64-ci`.
+5. Upload the `artifacts/` folder as workflow artifact `PowerBIProjectConverter-v1.0.0-win-x64-ci`.
 
-CI never exercises live Power BI Desktop automation. The release zip and `SHA256SUMS.txt` are built and checksum-verified separately from the release commit; see [release readiness](release-readiness.md).
+CI never exercises live Power BI Desktop automation. The release ZIP and `SHA256SUMS.txt` are built and checksum-verified separately from the release commit; see [release readiness](release-readiness.md).
 
 ## GUI process - `PowerBIProjectConverter.exe`
 
-Run the published exe directly, or from source with `dotnet run --project src/Converter.Gui`. The window is titled **Power BI Project Converter** with a `PREVIEW · v0.9.0-preview` header badge. The interface wraps the same `Engine` as the CLI: a compact header, conversion setup card, options card, safety and workflow cards, activity card with a dark log console, and a fixed action bar. The setup, options, safety and workflow cards fit at the default window size without page scrolling; the activity card (and its log console) sits below the first screen and scrolls into view when a conversion starts or when the page is scrolled.
+Run the published exe directly, or from source with `dotnet run --project src/Converter.Gui`. The window is titled **Power BI Project Converter** with a `v1.0.0` header badge. The interface wraps the same `Engine` as the CLI: a compact header, conversion setup card, options card, safety and workflow cards, activity card with a dark log console, and a fixed action bar. The setup, options, safety and workflow cards fit at the default window size without page scrolling; the activity card (and its log console) sits below the first screen and scrolls into view when a conversion starts or when the page is scrolled.
 
 1. **Conversion direction** - segmented choices `PBIX -> PBIP` (default) or `PBIP -> PBIX`. Changing the direction updates the source hint, placeholder and file-picker filter.
 2. **Source** - type or paste a PBIX/PBIP file or folder. `File...` opens a picker filtered to `*.pbix` or `*.pbip` matching the chosen direction; `Folder...` picks a directory (batch mode).
@@ -259,7 +259,7 @@ Codes you may see (batch stops, `Blocked`, staging retained):
 | `OUTPUT_INVALID`, `OUTPUT_STILL_CHANGING`, `OUTPUT_NAME_MISMATCH`, `AMBIGUOUS_OUTPUT_LOCATION` | Saved output failed validation, did not stabilize within the per-file timeout, or was written to an unexpected location. |
 | `DESKTOP_CLOSE_TIMEOUT`, `DESKTOP_CLOSE_NOT_AVAILABLE`, `DESKTOP_EXITED`, `DESKTOP_OWNERSHIP_UNCERTAIN` | Desktop did not exit after graceful close, could not be asked to close, exited unexpectedly, or ownership was uncertain. Never force-killed. |
 
-If a dismissed prompt causes Desktop to exit or a required sign-in blocks saving, the run still stops (`DESKTOP_EXITED` / `DESKTOP_NOT_READY` / `SAVE_AS_NOT_FOUND`). Dialog policy is covered by synthetic `DialogPolicy` snapshots and MSAA tree tests. Live validation observed the legacy email sign-in prompt and Q&A announcement dismissed in an earlier build, and the current build completed minimal fixtures; the full dialog matrix, other Desktop versions and non-English locales remain **not tested**. See [validation](validation.md) and [test results](test-results/v0.9.0-preview.md).
+If a dismissed prompt causes Desktop to exit or a required sign-in blocks saving, the run still stops (`DESKTOP_EXITED` / `DESKTOP_NOT_READY` / `SAVE_AS_NOT_FOUND`). Dialog policy is covered by synthetic `DialogPolicy` snapshots and MSAA tree tests. Live validation observed the legacy email sign-in prompt and Q&A announcement dismissed in an earlier build, and the current build completed minimal fixtures; the full dialog matrix, other Desktop versions and non-English locales remain **not tested**. See [validation](validation.md) and [test results](test-results/v1.0.0.md).
 
 ## Safety and scope reminders
 
@@ -268,4 +268,4 @@ If a dismissed prompt causes Desktop to exit or a required sign-in blocks saving
 - No cache stripping, no protection bypass, no credential/security-prompt automation, no telemetry, no cloud or AI calls.
 - Source files are not modified; the engine verifies source fingerprints before and after.
 - Validation is structural only for PBIP (not full TOM/schema semantics or data equivalence); PBIX output is checked for a stable non-empty file and Desktop save completion, with no binary parsing.
-- Live Desktop validation is limited (see [test results](test-results/v0.9.0-preview.md)); the CI artifact is built and smoke-checked, not proven compatible with your reports. Use synthetic or authorized copies first.
+- Live Desktop validation is limited (see [test results](test-results/v1.0.0.md)); the CI artifact is built and smoke-checked, not proven compatible with your reports. Use synthetic or authorized copies first.

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Power BI Project Converter. This is a preview project with strict safety rules; read [AGENTS.md](AGENTS.md), [specs/SDD.md](specs/SDD.md) and [SECURITY.md](SECURITY.md) before changing code.
+Thanks for helping improve Power BI Project Converter. This is a community project with strict safety rules; read [AGENTS.md](AGENTS.md), [specs/SDD.md](specs/SDD.md) and [SECURITY.md](SECURITY.md) before changing code.
 
 ## Hard rules
 
@@ -11,7 +11,7 @@ Thanks for helping improve Power BI Project Converter. This is a preview project
 - **No cloud, AI, telemetry or network calls.** All processing stays local.
 - **No customer data.** Never commit real PBIX/PBIP files, caches (`*.abf`), manifests (`history.json`), generated outputs, secrets, screenshots with sensitive/personal paths, or large binaries. Use synthetic fixtures; `*.pbix`, `*.abf`, `.pbi-converter/`, `artifacts/`, `bin/`, `obj/` are gitignored.
 - **No unsupported compatibility/data claims.** Structural PBIP validation is not semantic/data equivalence. Never claim unrun tests passed. Record `NOT TESTED`/`BLOCKED` with reasons.
-- **Keep scope tight.** `main` stays unchanged until owner review; work on feature/release branches and open a PR to `main`. Do not merge release branches, make the repo public or publish stable releases without explicit owner approval.
+- **Keep scope tight.** `main` stays unchanged until owner review; work on feature/release branches and open a PR to `main`. Do not merge release branches or publish new releases without explicit owner approval.
 
 ## Branch and PR flow
 

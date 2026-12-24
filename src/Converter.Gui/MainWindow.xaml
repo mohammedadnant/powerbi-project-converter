@@ -50,9 +50,9 @@
                 </StackPanel>
 
                 <Border Grid.Column="2" VerticalAlignment="Center"
-                        CornerRadius="12" BorderBrush="#66F5C518" BorderThickness="1"
-                        Background="#1AF5C518" Padding="11,4">
-                    <TextBlock Text="PREVIEW  ·  v0.9.0-preview" Foreground="#F7D45C"
+                        CornerRadius="12" BorderBrush="#665EB7A3" BorderThickness="1"
+                        Background="#1A5EB7A3" Padding="11,4">
+                    <TextBlock Text="v1.0.0" Foreground="#A6E2D1"
                                FontSize="10.5" FontWeight="SemiBold"/>
                 </Border>
             </Grid>

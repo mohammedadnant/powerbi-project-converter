@@ -1,11 +1,11 @@
-# Quick start - Power BI Project Converter v0.9.0-preview
+# Quick start - Power BI Project Converter v1.0.0
 
-Unsigned preview build for Windows x64. Read `README.md` and `docs/test-results` in the repository for full limitations before using real reports.
+Unsigned v1.0.0 release for Windows x64. Read `README.md` and `docs/test-results` in the repository for full limitations before using real reports.
 
 ## Before you start
 
 1. Verify the package: compare the zip's SHA-256 with `SHA256SUMS.txt` (`Get-FileHash -Algorithm SHA256 <file>`).
-2. Extract the zip to a local folder, for example `C:\Tools\PowerBIProjectConverter-v0.9.0-preview-win-x64`.
+2. Extract the zip to a local folder, for example `C:\Tools\PowerBIProjectConverter-v1.0.0-win-x64`.
 3. Install/update English Power BI Desktop (standard MSI or Microsoft Store package) and make sure both native Save As formats work manually.
 4. **Close every Power BI Desktop window.** Do not use Power BI Desktop while a conversion is running; native Save As may briefly take window focus.
 5. Use synthetic or authorized copies first. Opening reports may query live data sources. Staging, output and `history.json` may contain sensitive cached data - keep them local and out of Git.
@@ -55,4 +55,4 @@ If the run is blocked:
 - Rejected/unsupported: junctions/symlinks/reparse points, OneDrive/SharePoint Files On-Demand placeholders/offline files, destination inside source, absolute/external PBIP references, protected/credential prompts, unknown/unapproved dialogs, non-English Desktop UI, Report Server/other Desktop variants, background/service sessions.
 - Validation is structural only (PBIP references/PBIR/TMDL/TMSL/JSON anchors; PBIX stable non-empty file). It does not prove semantic or data equivalence; reopen and verify outputs in Power BI Desktop.
 - No cache stripping, no protection bypass, no installer, no code signing, no auto-update, no telemetry/cloud/AI/network calls.
-- Live validation is limited; one 2.6 MB sample fixture blocked fail-closed on an incomplete legacy MSAA dialog tree on this build. See `README.md` and repository test results before relying on this preview.
+- Live validation is limited; one sample fixture blocked fail-closed on an incomplete legacy MSAA dialog tree during native testing. See `README.md` and the compatibility summary before relying on this release.

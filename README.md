@@ -2,7 +2,7 @@
 
 **Convert PBIX to PBIP and PBIP to PBIX — one report or an entire folder at a time.**
 
-[![Release](https://img.shields.io/github/v/release/mohammedadnant/powerbi-project-converter?include_prereleases&label=preview)](https://github.com/mohammedadnant/powerbi-project-converter/releases)
+[![Release](https://img.shields.io/github/v/release/mohammedadnant/powerbi-project-converter?label=release)](https://github.com/mohammedadnant/powerbi-project-converter/releases)
 [![Downloads](https://img.shields.io/github/downloads/mohammedadnant/powerbi-project-converter/total?label=downloads)](https://github.com/mohammedadnant/powerbi-project-converter/releases)
 [![Windows build](https://github.com/mohammedadnant/powerbi-project-converter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mohammedadnant/powerbi-project-converter/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -12,13 +12,13 @@ Free, open-source Windows utility for Power BI developers, BI teams and consulta
 
 ## ⬇️ Download
 
-**[Download Power BI Project Converter v0.9.0-preview (Windows ZIP)](https://github.com/mohammedadnant/powerbi-project-converter/releases/download/v0.9.0-preview/PowerBIProjectConverter-v0.9.0-preview-win-x64.zip)**
+**[Download Power BI Project Converter v1.0.0 (Windows ZIP)](https://github.com/mohammedadnant/powerbi-project-converter/releases/download/v1.0.0/PowerBIProjectConverter-v1.0.0-win-x64.zip)**
 
-[Release notes](https://github.com/mohammedadnant/powerbi-project-converter/releases/tag/v0.9.0-preview) · [SHA-256 checksum](https://github.com/mohammedadnant/powerbi-project-converter/releases/download/v0.9.0-preview/SHA256SUMS.txt) · [All releases](https://github.com/mohammedadnant/powerbi-project-converter/releases)
+[Release notes](https://github.com/mohammedadnant/powerbi-project-converter/releases/tag/v1.0.0) · [SHA-256 checksum](https://github.com/mohammedadnant/powerbi-project-converter/releases/download/v1.0.0/SHA256SUMS.txt) · [All releases](https://github.com/mohammedadnant/powerbi-project-converter/releases)
 
 The portable package includes the Windows GUI, command-line utility and .NET runtime. No separate .NET installation, installer, subscription or AI service is required. Power BI Desktop must already be installed.
 
-> **Community preview:** This is an unsigned preview, not a production-ready release. Compatibility testing is limited. Use authorized copies first and verify the converted reports in Power BI Desktop.
+> **Version 1.0.0:** First stable community release within the documented compatibility scope. The Windows package is unsigned; broader Desktop versions and report types are not certified. Use authorized copies first and verify converted reports in Power BI Desktop.
 
 ## How it works
 
@@ -57,7 +57,7 @@ The converter works on staged copies of local reports, asks Power BI Desktop to 
 
 ## Quick start
 
-1. Download the Windows ZIP and its SHA-256 checksum from the [release page](https://github.com/mohammedadnant/powerbi-project-converter/releases/tag/v0.9.0-preview).
+1. Download the Windows ZIP and its SHA-256 checksum from the [release page](https://github.com/mohammedadnant/powerbi-project-converter/releases/tag/v1.0.0).
 2. Verify the checksum and extract the entire ZIP into a local folder.
 3. Close all Power BI Desktop windows, then launch `gui/PowerBIProjectConverter.exe`.
 4. Choose a conversion direction, a source file or folder, and a separate destination folder. Select batch options if needed.
@@ -68,18 +68,18 @@ Keep the executable together with its accompanying runtime files. Do not interac
 To verify the downloaded ZIP, run this in PowerShell in the download folder and compare the displayed hash with `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\PowerBIProjectConverter-v0.9.0-preview-win-x64.zip -Algorithm SHA256
+Get-FileHash .\PowerBIProjectConverter-v1.0.0-win-x64.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
 ## System requirements
 
 - Windows x64 with an interactive desktop session.
-- Power BI Desktop installed, using English UI with both native Save As formats available. Discovery supports standard MSI and Microsoft Store installations; native preview testing has been limited to a Microsoft Store build.
+- Power BI Desktop installed, using English UI with both native Save As formats available. Discovery supports standard MSI and Microsoft Store installations; native testing has been limited to a Microsoft Store build.
 - Enough local disk space for staged files and output.
 - .NET 10 SDK **only if building from source**.
 
-The preview executables are unsigned. Windows SmartScreen may display a warning. Verify the downloaded package and obtain it only from the official repository releases.
+The executables are unsigned. Windows SmartScreen may display a warning. Verify the downloaded package and obtain it only from the official repository releases.
 
 ## Command line
 
@@ -105,7 +105,7 @@ Example `request.json`:
 
 Use `PbipToPbix` for the reverse direction. See the [GUI and CLI guide](docs/gui-cli.md) for the complete CLI contract, status codes, output layout, retry and recovery instructions.
 
-## Preview limitations and data safety
+## Compatibility limitations and data safety
 
 - Native testing covered a limited set of reports on Windows 11 with English Microsoft Store Power BI Desktop 2.161.602.0. Forward, reverse, round-trip, sample reopening and small batch tests were reported successful. The broader Desktop/format matrix and 100-file benchmark remain pending.
 - Incomplete, unknown, credential, security or unsaved-change dialogs stop conversion rather than being bypassed. A legacy accessibility dialog has been observed to block a report safely.
@@ -114,7 +114,7 @@ Use `PbipToPbix` for the reverse direction. See the [GUI and CLI guide](docs/gui
 - Use fully available local files. Cloud placeholders, junctions and symlinks are rejected. Power BI Desktop may query configured data sources when opening reports.
 - Interactive foreground operation only; no headless service, installer, signing or automatic updates.
 
-For detailed limitations and safe staging cleanup, see [validation and compatibility](docs/validation.md), the [public validation summary](docs/test-results/v0.9.0-preview.md) and the [GUI and CLI guide](docs/gui-cli.md).
+For detailed limitations and safe staging cleanup, see [validation and compatibility](docs/validation.md), the [public validation summary](docs/test-results/v1.0.0.md) and the [GUI and CLI guide](docs/gui-cli.md).
 
 ## Build from source
 
@@ -126,7 +126,7 @@ dotnet build src/Converter.Cli -c Release
 dotnet run --project tests/Converter.Tests -c Release
 ```
 
-The preview's regression suite contains 236 automated checks using synthetic fixtures and a fake Desktop adapter. CI builds and packages both applications; it does not run live Power BI Desktop automation.
+The regression suite contains 236 automated checks using synthetic fixtures and a fake Desktop adapter. CI builds and packages both applications; it does not run live Power BI Desktop automation.
 
 ## Documentation
 
@@ -135,9 +135,9 @@ The preview's regression suite contains 236 automated checks using synthetic fix
 | [Quick start](docs/quickstart.md) | Installation and first conversion |
 | [GUI and CLI guide](docs/gui-cli.md) | Usage, CLI contract and troubleshooting |
 | [Validation and compatibility](docs/validation.md) | Supported scope and acceptance checklist |
-| [Validation summary](docs/test-results/v0.9.0-preview.md) | Verified and unverified scenarios |
+| [Validation summary](docs/test-results/v1.0.0.md) | Verified and unverified scenarios |
 | [Software design](specs/SDD.md) | Architecture and implementation decisions |
-| [Release readiness](docs/release-readiness.md) | Preview scope and stable release gates |
+| [Release readiness](docs/release-readiness.md) | Supported release scope and stable release gates |
 | [Changelog](CHANGELOG.md) | Release changes |
 | [Security policy](SECURITY.md) | Responsible vulnerability reporting |
 | [Contributing](CONTRIBUTING.md) | Guidelines for community contributions |
